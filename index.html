@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odonto Ateliê — Agendamento Odontológico</title>
+<meta name="description" content="Agende sua consulta odontológica online. Avaliação, limpeza, clareamento, ortodontia e implantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Odonto Ateliê — Agendamento Odontológico
+   Paleta: verde-petróleo profundo, hortelã suave, marfim, terracota-coral
+   ========================================================================== */
+
+:root {
+  --ink: #0f3d3e;
+  --ink-soft: #1c4a4b;
+  --mint: #cfe8e3;
+  --mint-pale: #eef7f5;
+  --ivory: #ffffff;
+  --coral: #e0795f;
+  --coral-dark: #c65f47;
+  --charcoal: #22201d;
+  --line: rgba(15, 61, 62, 0.14);
+  --shadow: 0 20px 50px -25px rgba(15, 61, 62, 0.35);
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: var(--charcoal);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Mascote ---------- */
+.mascot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 120px;
+  z-index: 100;
+  pointer-events: none;
+  animation: float 3s ease-in-out infinite;
+}
+
+.mascot-container img {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+.main-nav {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 30px;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+}
+.btn-primary:hover { background: #ffffff; color: var(--ink); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: #ffffff; }
+
+.nav-cta { display: none; }
+@media (min-width: 720px) { .nav-cta { display: inline-flex; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 120px 0 56px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 64px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-inner { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--coral-dark);
+  margin-bottom: 26px;
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--coral-dark);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+  line-height: 1.04;
+  color: var(--ink);
+  margin: 0 0 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--coral-dark);
+}
+
+.hero p.lede {
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 0 40px;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-figure {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 44px;
+  min-height: 340px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-card {
+  background: #ffffff;
+  border-radius: 2px;
+  padding: 0;
+  width: 100%;
+}
+
+.hero-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.hero-card-row:first-child { padding-top: 0; }
+.hero-card-row:last-child { border-bottom: none; padding-bottom: 0; }
+.hero-card-row .label { color: var(--ink-soft); }
+.hero-card-row .value { font-weight: 600; color: var(--ink); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.status-dot.free { background: #4a9b7f; }
+.status-dot.busy { background: var(--coral-dark); }
+
+/* Signature divider */
+.smile-divider {
+  width: 100%;
+  height: 64px;
+  margin: 10px 0 0;
+}
+.smile-divider svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Sections ---------- */
+section { padding: 116px 0; background: #ffffff; }
+
+.section-head {
+  max-width: 60ch;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+
+.section-head .eyebrow { justify-content: center; }
+.section-head .eyebrow::before { display: none; }
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  color: var(--ink);
+  margin: 0 0 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.section-head p {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.service-card {
+  background: #ffffff;
+  padding: 40px 32px;
+  transition: background 0.2s ease;
+  position: relative;
+}
+
+.service-card:hover { background: #fafafa; }
+
+.service-index {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--coral-dark);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  margin: 14px 0 10px;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.service-card p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.service-meta {
+  margin-top: 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  opacity: 0.8;
+}
+
+/* Booking section */
+.booking-section { background: #ffffff; }
+
+.booking-section .section-head h2 { color: var(--ink); }
+.booking-section .section-head p { color: var(--ink-soft); }
+.booking-section .eyebrow { color: var(--coral-dark); }
+.booking-section .eyebrow::before { background: var(--coral-dark); }
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.45;
+  font-weight: 600;
+}
+.step.active { color: var(--ink); opacity: 1; }
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-family: var(--font-display);
+  color: var(--ink-soft);
+}
+.step.active .step-num { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+.booking-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 880px) {
+  .booking-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.panel {
+  background: #ffffff;
+  padding: 44px;
+}
+
+.panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.panel .panel-sub { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 28px; }
+
+/* Service picker chips */
+.service-picker {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  background: #ffffff;
+  transition: border-color 0.15s ease;
+}
+.chip.selected { border: 1px solid var(--ink); }
+.chip.selected span:first-child { font-weight: 600; color: var(--ink); }
+.chip .chip-duration { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Calendar */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.calendar-nav button {
+  background: none; border: 1px solid var(--line); border-radius: 50%;
+  width: 30px; height: 30px; cursor: pointer; font-size: 0.95rem; color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.calendar-nav button:hover { border-color: var(--ink); }
+.calendar-month { font-family: var(--font-display); font-weight: 500; color: var(--ink); text-transform: capitalize; letter-spacing: -0.01em; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendar-grid .dow {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  padding-bottom: 10px;
+  opacity: 0.7;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.86rem;
+  color: var(--charcoal);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  transition: border-color 0.15s ease;
+}
+.day-cell:hover:not(:disabled) { border-color: var(--line); }
+.day-cell:disabled { color: #d4d4d4; cursor: not-allowed; }
+.day-cell.today { font-weight: 700; }
+.day-cell.selected { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.day-cell.has-slots::after {
+  content: "";
+  position: absolute; bottom: 5px; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--coral-dark);
+}
+.day-cell.empty { visibility: hidden; }
+
+/* Time slots */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.slot-btn {
+  padding: 11px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-size: 0.84rem;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.slot-btn:hover:not(:disabled) { border-color: var(--ink); }
+.slot-btn.selected { background: var(--ink); border-color: var(--ink); color: #ffffff; font-weight: 600; }
+.slot-btn:disabled {
+  background: #ffffff;
+  color: #d4d4d4;
+  cursor: not-allowed;
+  border-color: var(--line);
+  text-decoration: line-through;
+}
+.empty-note { font-size: 0.86rem; color: var(--ink-soft); padding: 10px 2px; }
+
+/* Form */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--charcoal);
+  transition: border-color 0.15s ease;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none; border-color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 76px; }
+
+.summary-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 16px 18px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+.summary-box strong { color: var(--ink); }
+
+.form-msg {
+  font-size: 0.85rem;
+  padding: 12px 14px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+}
+.form-msg.error { border-color: var(--coral-dark); color: var(--coral-dark); }
+.form-msg.success { border-color: var(--ink); color: var(--ink); }
+
+/* Confirmation */
+.confirm-panel { text-align: center; padding: 52px 30px; }
+.confirm-icon {
+  width: 52px; height: 52px; margin: 0 auto 22px;
+  border-radius: 50%; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+}
+.confirm-panel h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--ink); margin: 0 0 12px; font-weight: 500; }
+.confirm-panel p { color: var(--ink-soft); margin: 0 0 26px; }
+.protocol {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  padding: 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin-bottom: 26px;
+  color: var(--ink);
+}
+
+/* Team / About */
+.about-grid {
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+@media (min-width: 900px) { .about-grid { grid-template-columns: 0.85fr 1.15fr; } }
+
+.about-figure {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-height: 300px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  background: #ffffff;
+}
+.stat-row { display: flex; gap: 36px; }
+.stat { }
+.stat .num { font-family: var(--font-display); font-size: 2.1rem; color: var(--ink); font-weight: 500; }
+.stat .cap { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+
+.about-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  color: var(--ink);
+  margin: 0 0 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.about-copy p { color: var(--ink-soft); margin-bottom: 18px; }
+.about-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+.about-list li {
+  display: flex; gap: 14px; font-size: 0.94rem; color: var(--ink-soft);
+  padding-left: 0;
+}
+.about-list li::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--coral-dark);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+/* Contact / Footer */
+.contact-section {
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+}
+.contact-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.contact-card {
+  background: #ffffff;
+  padding: 32px;
+}
+.contact-card h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.contact-card p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+
+footer.site-footer {
+  background: #ffffff;
+  color: var(--ink-soft);
+  padding: 44px 0 30px;
+  font-size: 0.86rem;
+  border-top: 1px solid var(--line);
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.footer-links a:hover { color: var(--ink); }
+.footer-admin-link {
+  background: none; border: none; color: var(--ink-soft);
+  font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+  cursor: pointer; text-decoration: underline;
+  padding: 0;
+  opacity: 0.7;
+}
+
+/* Admin panel (modal) */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(20,20,20,0.5);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; z-index: 100;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-box {
+  background: #ffffff; border-radius: 4px; border: 1px solid var(--line);
+  width: 100%; max-width: 480px;
+  padding: 36px;
+  max-height: 86vh; overflow-y: auto;
+}
+.modal-box.wide { max-width: 720px; }
+.modal-box h3 { font-family: var(--font-display); color: var(--ink); margin-top: 0; font-weight: 500; }
+.modal-close {
+  float: right; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--ink-soft);
+}
+
+.admin-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.admin-item {
+  border: 1px solid var(--line); border-radius: 2px;
+  padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  font-size: 0.88rem;
+}
+.admin-item .who { font-weight: 600; color: var(--ink); }
+.admin-item .when { color: var(--ink-soft); font-size: 0.8rem; margin-top: 3px; }
+.admin-item button {
+  background: none; border: 1px solid var(--coral-dark); color: var(--coral-dark);
+  border-radius: 2px; padding: 7px 14px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+}
+.admin-item button:hover { background: var(--coral-dark); color: #fff; }
+.admin-empty { color: var(--ink-soft); font-size: 0.88rem; margin-top: 18px; }
+
+@media (max-width: 640px) {
+  .header-inner { padding: 18px 20px; }
+  .main-nav { display: none; }
+  section { padding: 72px 0; }
+  .hero { padding: 64px 0 32px; }
+  .panel { padding: 28px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="mascot-container">
+  <img src="assets/mascote.png" alt="Mascote Odonto Ateliê">
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">Odonto Ateliê</span>
+      <span class="brand-sub">Clínica Odontológica</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#sobre">A clínica</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#agendar" class="btn btn-primary nav-cta">Agendar horário</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">Sorrisos cuidados com precisão</span>
+        <h1>Sua consulta odontológica, <em>agendada em minutos</em>.</h1>
+        <p class="lede">Escolha o serviço, veja os horários realmente disponíveis e confirme seu atendimento sem ligações nem espera. Simples para você, organizado para nossa equipe.</p>
+        <div class="hero-actions">
+          <a href="#agendar" class="btn btn-primary">Agendar horário</a>
+          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <div class="hero-card">
+          <div class="hero-card-row"><span class="label"><span class="status-dot free"></span>Qui, 14h00</span><span class="value">Disponível</span></div>
+          <div class="hero-card-row"><span class="label"><span class="status-dot busy"></span>Qui, 15h20</span><span class="value">Ocupado</span></div>
+          <div class="hero-card-row"><span class="label"><span class="status-dot free"></span>Sex, 09h20</span><span class="value">Disponível</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="smile-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+        <path d="M0,10 Q600,70 1200,10" fill="none" stroke="#0f3d3e" stroke-width="1.4" opacity="0.35"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">O que tratamos</span>
+        <h2>Serviços disponíveis para agendamento</h2>
+        <p>Cada especialidade tem duração própria — o sistema reserva automaticamente o tempo certo na agenda.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-index">01</span>
+          <h3>Avaliação e diagnóstico</h3>
+          <p>Exame clínico completo, radiografias quando necessário e plano de tratamento personalizado.</p>
+          <div class="service-meta">Duração média: 40 min</div>
+        </article>
+        <article class="service-card">
+          <span class="service-index">02</span>
+          <h3>Limpeza e prevenção</h3>
+          <p>Profilaxia, remoção de tártaro e orientação de higiene para manter a saúde bucal em dia.</p>
+          <div class="service-meta">Duração média: 40 min</div>
+        </article>
+        <article class="service-card">
+          <span class="service-index">03</span>
+          <h3>Clareamento dental</h3>
+          <p>Protocolo clareador supervisionado, com avaliação de sensibilidade antes e depois.</p>
+          <div class="service-meta">Duração média: 1h</div>
+        </article>
+        <article class="service-card">
+          <span class="service-index">04</span>
+          <h3>Manutenção ortodôntica</h3>
+          <p>Ajuste de aparelho, troca de alinhadores e acompanhamento do plano de tratamento.</p>
+          <div class="service-meta">Duração média: 40 min</div>
+        </article>
+        <article class="service-card">
+          <span class="service-index">05</span>
+          <h3>Avaliação para implante</h3>
+          <p>Análise de imagem, planejamento cirúrgico e explicação detalhada das etapas.</p>
+          <div class="service-meta">Duração média: 1h</div>
+        </article>
+        <article class="service-card">
+          <span class="service-index">06</span>
+          <h3>Urgência odontológica</h3>
+          <p>Atendimento prioritário para dor aguda, fraturas e traumas dentários.</p>
+          <div class="service-meta">Duração média: 40 min</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-section" id="agendar">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Agendamento online</span>
+        <h2>Escolha o serviço, a data e o horário</h2>
+        <p>Os horários já ocupados aparecem bloqueados automaticamente — você só vê o que está realmente disponível.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step active"><span class="step-num">1</span> Serviço</div>
+        <div class="step active"><span class="step-num">2</span> Data e horário</div>
+        <div class="step active"><span class="step-num">3</span> Seus dados</div>
+      </div>
+
+      <div class="booking-grid">
+        <div class="panel">
+          <h3>Serviço e calendário</h3>
+          <p class="panel-sub">Toque em um serviço e depois em uma data com disponibilidade.</p>
+
+          <div class="service-picker" id="servicePicker"></div>
+
+          <div class="calendar-nav">
+            <button type="button" id="prevMonth" aria-label="Mês anterior">‹</button>
+            <span class="calendar-month" id="calendarMonthLabel"></span>
+            <button type="button" id="nextMonth" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <p class="slots-title" id="slotsTitle">Escolha uma data no calendário para ver os horários.</p>
+          <div class="slots-grid" id="slotsWrap"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Confirmar agendamento</h3>
+          <p class="panel-sub">Preencha seus dados para concluir a reserva do horário.</p>
+
+          <div class="summary-box" id="summaryBox">Selecione o serviço, a data e o horário para continuar.</div>
+
+          <form id="bookingForm" novalidate>
+            <div id="formMsg" class="form-msg" style="display:none;"></div>
+            <div class="field">
+              <label for="fldName">Nome completo</label>
+              <input type="text" id="fldName" name="name" placeholder="Seu nome" required>
+            </div>
+            <div class="field">
+              <label for="fldPhone">Telefone / WhatsApp</label>
+              <input type="tel" id="fldPhone" name="phone" placeholder="(00) 00000-0000" required>
+            </div>
+            <div class="field">
+              <label for="fldNotes">Observações (opcional)</label>
+              <textarea id="fldNotes" name="notes" placeholder="Alergias, dor específica, convênio, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar agendamento</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container about-grid">
+      <div class="about-figure">
+        <div class="stat-row">
+          <div class="stat"><div class="num">18</div><div class="cap">anos de clínica</div></div>
+          <div class="stat"><div class="num">6</div><div class="cap">especialidades</div></div>
+          <div class="stat"><div class="num">4.9</div><div class="cap">avaliação média</div></div>
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">A clínica</span>
+        <h2>Odontologia atenciosa, do primeiro contato ao pós-tratamento</h2>
+        <p>O Odonto Ateliê nasceu para transformar a experiência de ir ao dentista: agenda transparente, tempo de consulta respeitado e uma equipe que explica cada etapa do tratamento.</p>
+        <ul class="about-list">
+          <li>Tecnologia de ponta para diagnósticos precisos.</li>
+          <li>Ambiente acolhedor e biossegurança rigorosa.</li>
+          <li>Foco em prevenção e saúde integral.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h4>Onde estamos</h4>
+          <p>Av. das Américas, 500 — Barra da Tijuca, Rio de Janeiro</p>
+        </div>
+        <div class="contact-card">
+          <h4>Telefone / WhatsApp</h4>
+          <p>(21) 99999-8888</p>
+        </div>
+        <div class="contact-card">
+          <h4>Horário de atendimento</h4>
+          <p>Seg a Sex: 08h às 19h<br>Sáb: 08h às 13h</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>&copy; 2026 Odonto Ateliê. Todos os direitos reservados.</div>
+    <div class="footer-links">
+      <a href="#">Privacidade</a>
+      <a href="#">Termos</a>
+      <button class="footer-admin-link" id="adminBtn">Área Administrativa</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="adminModal" hidden>
+  <div class="modal-box wide">
+    <button class="modal-close" id="closeAdmin">&times;</button>
+    <h3>Agendamentos realizados</h3>
+    <div id="adminListWrap"></div>
+  </div>
+</div>
+
+<script>
+// Mock data e lógica simplificada para o frontend
+const SERVICES = [
+  { id: 1, name: 'Avaliação e diagnóstico', duration: '40 min' },
+  { id: 2, name: 'Limpeza e prevenção', duration: '40 min' },
+  { id: 3, name: 'Clareamento dental', duration: '1h' },
+  { id: 4, name: 'Manutenção ortodôntica', duration: '40 min' },
+  { id: 5, name: 'Avaliação para implante', duration: '1h' },
+  { id: 6, name: 'Urgência odontológica', duration: '40 min' }
+];
+
+let selectedService = null;
+let selectedDate = null;
+let selectedSlot = null;
+let currentMonth = new Date();
+
+const servicePicker = document.getElementById('servicePicker');
+const calendarGrid = document.getElementById('calendarGrid');
+const calendarMonthLabel = document.getElementById('calendarMonthLabel');
+const slotsWrap = document.getElementById('slotsWrap');
+const summaryBox = document.getElementById('summaryBox');
+const bookingForm = document.getElementById('bookingForm');
+const formMsg = document.getElementById('formMsg');
+
+// Render services
+SERVICES.forEach(s => {
+  const chip = document.createElement('div');
+  chip.className = 'chip';
+  chip.innerHTML = `<span>${s.name}</span><span class="chip-duration">${s.duration}</span>`;
+  chip.onclick = () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedService = s;
+    updateSummary();
+  };
+  servicePicker.appendChild(chip);
+});
+
+// Calendar logic
+function renderCalendar() {
+  calendarGrid.innerHTML = '';
+  const month = currentMonth.getMonth();
+  const year = currentMonth.getFullYear();
+  
+  calendarMonthLabel.textContent = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(currentMonth);
+
+  const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  daysOfWeek.forEach(d => {
+    const div = document.createElement('div');
+    div.className = 'dow';
+    div.textContent = d;
+    calendarGrid.appendChild(div);
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    const div = document.createElement('div');
+    div.className = 'day-cell empty';
+    calendarGrid.appendChild(div);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const btn = document.createElement('button');
+    btn.className = 'day-cell';
+    btn.textContent = d;
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    
+    // Simular disponibilidade (não domingos)
+    const dayOfWeek = new Date(year, month, d).getDay();
+    if (dayOfWeek === 0) btn.disabled = true;
+    else btn.classList.add('has-slots');
+
+    btn.onclick = () => {
+      document.querySelectorAll('.day-cell').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedDate = dateStr;
+      renderSlots();
+      updateSummary();
+    };
+    calendarGrid.appendChild(btn);
+  }
+}
+
+function renderSlots() {
+  slotsWrap.innerHTML = '';
+  const slots = ['08:00', '08:40', '09:20', '10:00', '11:00', '14:00', '14:40', '15:20', '16:00'];
+  slots.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'slot-btn';
+    btn.textContent = s;
+    btn.onclick = () => {
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlot = s;
+      updateSummary();
+    };
+    slotsWrap.appendChild(btn);
+  });
+}
+
+function updateSummary() {
+  if (!selectedService || !selectedDate || !selectedSlot) {
+    summaryBox.innerHTML = 'Selecione o serviço, a data e o horário para continuar.';
+    return;
+  }
+  const dateObj = new Date(selectedDate);
+  const formattedDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' }).format(dateObj);
+  summaryBox.innerHTML = `Agendando <strong>${selectedService.name}</strong> para o dia <strong>${formattedDate}</strong> às <strong>${selectedSlot}</strong>.`;
+}
+
+document.getElementById('prevMonth').onclick = () => {
+  currentMonth.setMonth(currentMonth.getMonth() - 1);
+  renderCalendar();
+};
+document.getElementById('nextMonth').onclick = () => {
+  currentMonth.setMonth(currentMonth.getMonth() + 1);
+  renderCalendar();
+};
+
+bookingForm.onsubmit = (e) => {
+  e.preventDefault();
+  if (!selectedService || !selectedDate || !selectedSlot) {
+    formMsg.textContent = 'Por favor, selecione o serviço e o horário.';
+    formMsg.className = 'form-msg error';
+    formMsg.style.display = 'block';
+    return;
+  }
+  
+  const name = document.getElementById('fldName').value;
+  const phone = document.getElementById('fldPhone').value;
+  if (!name || !phone) {
+    formMsg.textContent = 'Preencha seu nome e telefone.';
+    formMsg.className = 'form-msg error';
+    formMsg.style.display = 'block';
+    return;
+  }
+
+  // Simular salvamento
+  const bookings = JSON.parse(localStorage.getItem('odonto_bookings') || '[]');
+  bookings.push({
+    id: Math.random().toString(36).substr(2, 9).toUpperCase(),
+    service: selectedService.name,
+    date: selectedDate,
+    slot: selectedSlot,
+    name,
+    phone,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem('odonto_bookings', JSON.stringify(bookings));
+
+  formMsg.textContent = 'Agendamento realizado com sucesso!';
+  formMsg.className = 'form-msg success';
+  formMsg.style.display = 'block';
+  bookingForm.reset();
+};
+
+// Admin logic
+const adminBtn = document.getElementById('adminBtn');
+const adminModal = document.getElementById('adminModal');
+const closeAdmin = document.getElementById('closeAdmin');
+const adminListWrap = document.getElementById('adminListWrap');
+
+adminBtn.onclick = () => {
+  adminModal.hidden = false;
+  renderAdminList();
+};
+closeAdmin.onclick = () => adminModal.hidden = true;
+
+function renderAdminList() {
+  const bookings = JSON.parse(localStorage.getItem('odonto_bookings') || '[]');
+  if (bookings.length === 0) {
+    adminListWrap.innerHTML = '<p class="admin-empty">Nenhum agendamento encontrado.</p>';
+    return;
+  }
+  adminListWrap.innerHTML = '<div class="admin-list">' + bookings.map(b => `
+    <div class="admin-item">
+      <div>
+        <div class="who">${b.name} — ${b.service}</div>
+        <div class="when">${b.date} às ${b.slot} | Tel: ${b.phone}</div>
+      </div>
+      <button onclick="deleteBooking('${b.id}')">Remover</button>
+    </div>
+  `).join('') + '</div>';
+}
+
+window.deleteBooking = (id) => {
+  let bookings = JSON.parse(localStorage.getItem('odonto_bookings') || '[]');
+  bookings = bookings.filter(b => b.id !== id);
+  localStorage.setItem('odonto_bookings', JSON.stringify(bookings));
+  renderAdminList();
+};
+
+renderCalendar();
+</script>
+</body>
+</html>
